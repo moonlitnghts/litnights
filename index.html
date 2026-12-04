@@ -32,7 +32,7 @@ h1{font-size:clamp(3rem,13vw,9rem);font-weight:700;letter-spacing:-.04em;text-sh
 #bf .fb{transform-origin:46px 62px;animation:fb 2.8s ease-in-out infinite alternate}
 @keyframes fa{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(.97)}}
 @keyframes fb{from{transform:skewY(-4deg) scaleX(1.02)}to{transform:skewY(5deg) scaleX(.8)}}
-.hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.7rem;letter-spacing:.3em;z-index:2}
+.hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.7rem;letter-spacing:.3em;z-index:2;will-change:opacity}
 /* socials */
 section{max-width:960px;margin:0 auto;padding:6rem 1.5rem}
 .label{color:var(--mute);font-size:.75rem;letter-spacing:.3em;margin-bottom:2rem}
@@ -83,6 +83,9 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.3em;p
     bf.style.transform='translate('+(x-55)+'px,'+(y-55)+'px)';
     requestAnimationFrame(loop);
   })();
+  var hint=document.querySelector('.hint');
+  function fadeHint(){hint.style.opacity=Math.max(0,1-scrollY/120)}
+  addEventListener('scroll',fadeHint,{passive:true});fadeHint();
   var st=document.getElementById('stars');
   for(var s=0;s<80;s++){var d=document.createElement('i'),z=Math.random()<.85?1:2;d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--o:'+(.2+Math.random()*.3).toFixed(2)+';--d:'+(3+Math.random()*5).toFixed(1)+'s;--l:-'+(Math.random()*8).toFixed(1)+'s';st.appendChild(d)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.2});
