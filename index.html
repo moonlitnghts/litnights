@@ -14,6 +14,8 @@ html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--fg);font-family:'JetBrains Mono',ui-monospace,monospace;overflow-x:hidden;min-height:100vh}
 .display{font-family:'Syne','Helvetica Neue',Arial,sans-serif}
+body{animation:pg 2.2s ease-out backwards}
+@keyframes pg{from{opacity:0}to{opacity:1}}
 /* grain */
 body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:g .8s steps(4) infinite}
 @keyframes g{25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(2%,2%)}}
@@ -47,7 +49,7 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.3em;p
 #stars i{position:absolute;border-radius:50%;background:#fff;opacity:.05;animation:tw var(--d) ease-in-out infinite;animation-delay:var(--l)}
 @keyframes tw{0%,100%{opacity:.04}50%{opacity:var(--o)}}
 @media (hover:none){#spot{display:none}}
-@media (prefers-reduced-motion:reduce){body::after,.cloud,#stars i{animation:none}.rv{transition:none}}
+@media (prefers-reduced-motion:reduce){body,body::after,.cloud,#stars i{animation:none}.rv{transition:none}}
 </style>
 </head>
 <body>
