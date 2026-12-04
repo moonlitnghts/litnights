@@ -50,7 +50,7 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.3em;p
 @keyframes tw{0%,100%{opacity:.04}50%{opacity:var(--o)}}
 #snd{position:fixed;right:1.5rem;bottom:calc(1.2rem + env(safe-area-inset-bottom,0px));z-index:60;background:none;border:0;color:var(--mute);font:inherit;font-size:.7rem;letter-spacing:.3em;cursor:pointer;opacity:.6;transition:opacity .5s,color .5s,text-shadow .5s}
 #snd:hover,#snd:focus-visible,#snd[aria-pressed="true"]{opacity:1;color:var(--fg);text-shadow:0 0 16px rgba(255,255,255,.5);outline:none}
-@media (hover:none){#spot{display:none}#bf{position:absolute}.row{opacity:.9;-webkit-tap-highlight-color:transparent}.row:active{opacity:1;text-shadow:0 0 24px rgba(255,255,255,.6)}body::after{opacity:.07;animation:none}}
+@media (hover:none){#spot{display:none}#bf{position:absolute}.row{opacity:.9;-webkit-tap-highlight-color:transparent}.row:active{opacity:1;text-shadow:0 0 24px rgba(255,255,255,.6)}body::after{opacity:.035;mix-blend-mode:normal;animation:none}html{scroll-behavior:auto}.row{filter:none;transition:opacity .4s}.row:hover{letter-spacing:normal}.rv{transform:none}.cloud{filter:none;background:radial-gradient(ellipse,rgba(255,255,255,.08),transparent 70%)}}
 @media (max-width:640px){.hero{padding:0 1rem}.sub{font-size:.68rem;letter-spacing:.2em;line-height:2.1}.sub span{display:block}.sub .sl{display:none}.moon{top:9%;right:9%;width:34vw}}
 @media (prefers-reduced-motion:reduce){body,body::after,.cloud,#stars i{animation:none}.rv{transition:none}}
 </style>
@@ -102,7 +102,7 @@ footer{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.3em;p
   function fadeHint(){hint.style.opacity=Math.max(0,1-scrollY/120)}
   addEventListener('scroll',fadeHint,{passive:true});fadeHint();
   var st=document.getElementById('stars');
-  for(var s=0;s<80;s++){var d=document.createElement('i'),z=Math.random()<.85?1:2;d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--o:'+(.2+Math.random()*.3).toFixed(2)+';--d:'+(3+Math.random()*5).toFixed(1)+'s;--l:-'+(Math.random()*8).toFixed(1)+'s';st.appendChild(d)}
+  for(var s=0;s<(matchMedia('(hover:none)').matches?40:80);s++){var d=document.createElement('i'),z=Math.random()<.85?1:2;d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--o:'+(.2+Math.random()*.3).toFixed(2)+';--d:'+(3+Math.random()*5).toFixed(1)+'s;--l:-'+(Math.random()*8).toFixed(1)+'s';st.appendChild(d)}
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.2});
   document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%6)*.08+'s';io.observe(el)});
 })();
