@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>litnights</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050505;--fg:#f2f2f2;--mute:#8a8a8a;--line:#1f1f1f;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#050505;--fg:#f2f2f2;--mute:#8a8a8a;--line:#1f1f1f}}
+:root[data-theme="dark"]{--bg:#050505;--fg:#f2f2f2;--mute:#8a8a8a;--line:#1f1f1f}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--fg);font-family:'JetBrains Mono',ui-monospace,monospace;overflow-x:hidden;min-height:100vh}
+.display{font-family:'Syne','Helvetica Neue',Arial,sans-serif}
+/* grain */
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.16;mix-blend-mode:screen;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='200'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:g .8s steps(4) infinite}
+@keyframes g{25%{transform:translate(-2%,1%)}50%{transform:translate(1%,-2%)}75%{transform:translate(2%,2%)}}
+/* spotlight */
+#spot{position:fixed;inset:0;pointer-events:none;z-index:40;background:radial-gradient(circle 260px at var(--x,50%) var(--y,40%),rgba(255,255,255,.07),transparent 70%)}
+/* hero */
+.hero{position:relative;height:100vh;min-height:560px;display:grid;place-items:center;text-align:center;overflow:hidden}
+.moon{position:absolute;top:12%;right:14%;width:min(34vw,240px);aspect-ratio:1;border-radius:50%;background:#050505;box-shadow:inset 18px 6px 0 -3px #f2f2f2,inset 32px 10px 40px -10px rgba(255,255,255,.4),-8px 0 50px rgba(255,255,255,.22);transform:rotate(-12deg);opacity:.9}
+.cloud{position:absolute;width:60vw;height:22vh;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.16),transparent 70%);filter:blur(30px);animation:d 40s linear infinite}
+.c1{bottom:6%;left:-30%}.c2{bottom:20%;left:-60%;animation-duration:65s;opacity:.7}
+@keyframes d{to{transform:translateX(170vw)}}
+h1{font-size:clamp(3rem,13vw,9rem);font-weight:700;letter-spacing:-.04em;text-shadow:0 0 40px rgba(255,255,255,.45);position:relative;z-index:2}
+.sub{margin-top:1rem;color:var(--mute);font-size:.8rem;letter-spacing:.3em;position:relative;z-index:2}
+#bf{position:fixed;left:0;top:0;width:110px;height:110px;z-index:30;pointer-events:none;filter:drop-shadow(0 0 22px rgba(255,255,255,.75));will-change:transform}
+#bf .fa{transform-origin:46px 62px;animation:fa 2.8s ease-in-out infinite alternate}
+#bf .fb{transform-origin:46px 62px;animation:fb 2.8s ease-in-out infinite alternate}
+@keyframes fa{from{transform:rotate(-2deg) scale(1)}to{transform:rotate(2deg) scale(.97)}}
+@keyframes fb{from{transform:skewY(-4deg) scaleX(1.02)}to{transform:skewY(5deg) scaleX(.8)}}
+.hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);color:var(--mute);font-size:.7rem;letter-spacing:.3em;z-index:2}
+/* socials */
+section{max-width:960px;margin:0 auto;padding:6rem 1.5rem}
+.label{color:var(--mute);font-size:.75rem;letter-spacing:.3em;margin-bottom:2rem}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:1.4rem 0;border-top:1px solid var(--line);color:var(--fg);text-decoration:none;filter:grayscale(1);opacity:.55;transition:opacity .5s,letter-spacing .5s,text-shadow .5s}
+.row:last-of-type{border-bottom:1px solid var(--line)}
+.row b{font-family:'Syne','Helvetica Neue',Arial,sans-serif;font-size:clamp(1.8rem,7vw,3.5rem);font-weight:500}
+.row span{color:var(--mute);font-size:.8rem}
+.row:hover,.row:focus-visible{opacity:1;text-shadow:0 0 24px rgba(255,255,255,.6);letter-spacing:.04em;outline:none}
+.rv{opacity:0;transform:translateY(24px);transition:opacity 1.2s,transform 1.2s}.rv.on{opacity:1;transform:none}
+footer{text-align:center;color:var(--mute);font-size:.7rem;letter-spacing:.3em;padding:3rem 1rem 4rem}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+#stars i{position:absolute;border-radius:50%;background:#fff;opacity:.05;animation:tw var(--d) ease-in-out infinite;animation-delay:var(--l)}
+@keyframes tw{0%,100%{opacity:.04}50%{opacity:var(--o)}}
+@media (hover:none){#spot{display:none}}
+@media (prefers-reduced-motion:reduce){body::after,.cloud,#stars i{animation:none}.rv{transition:none}}
+</style>
+</head>
+<body>
+<div id="spot"></div>
+<div id="stars"></div>
+<svg id="bf" viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="b1" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="1.6"/></filter><filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4.5"/></filter></defs><g fill="#fff"><g class="fb" filter="url(#b2)" opacity=".85"><path d="M46 60C34 50 18 42 8 44c4 14 14 28 30 34 8-4 10-12 8-18z"/><path d="M40 70C30 76 24 84 26 90c10-2 18-8 20-16z" opacity=".6"/></g><g class="fa" filter="url(#b1)"><path d="M45 64C38 42 56 14 72 12c9 10 8 22 5 30 12-4 20 8 14 20-7 12-30 14-46 2z"/></g></g></svg>
+
+<header class="hero">
+  <div class="moon"></div><div class="cloud c1"></div><div class="cloud c2"></div>
+  <div><h1 class="display">litnights</h1><p class="sub">@litnghts &nbsp;/&nbsp; design &middot; content &middot; competitive gaming</p></div>
+  <div class="hint">scroll</div>
+</header>
+
+<section>
+  <p class="label rv">&mdash; find me</p>
+  <a class="row rv" href="https://www.tiktok.com/@litnghts" target="_blank" rel="noopener"><b>tiktok</b><span>@litnghts</span></a>
+  <a class="row rv" href="https://www.instagram.com/litnghts" target="_blank" rel="noopener"><b>instagram</b><span>@litnghts</span></a>
+  <a class="row rv" href="https://www.youtube.com/@litnights" target="_blank" rel="noopener"><b>youtube</b><span>@litnights</span></a>
+  <a class="row rv" href="https://x.com/litnghts" target="_blank" rel="noopener"><b>x</b><span>@litnghts</span></a>
+  <a class="row rv" href="https://twitch.tv/litnights" target="_blank" rel="noopener"><b>twitch</b><span>litnights &middot; live</span></a>
+</section>
+
+<footer>litnights &copy; 2026</footer>
+
+<script>
+(function(){
+  var bf=document.getElementById('bf'),sp=document.getElementById('spot');
+  var tx=innerWidth*.6,ty=innerHeight*.4,x=tx,y=ty,t=0;
+  addEventListener('pointermove',function(e){tx=e.clientX;ty=e.clientY;sp.style.setProperty('--x',tx+'px');sp.style.setProperty('--y',ty+'px')});
+  (function loop(){
+    t+=.05;x+=(tx-x)*.06;y+=(ty-y)*.06;
+    var wing=1-Math.abs(Math.sin(t*3))*.35;
+    bf.style.transform='translate('+(x-55)+'px,'+(y-55)+'px)';
+    requestAnimationFrame(loop);
+  })();
+  var st=document.getElementById('stars');
+  for(var s=0;s<80;s++){var d=document.createElement('i'),z=Math.random()<.85?1:2;d.style.cssText='left:'+Math.random()*100+'%;top:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;--o:'+(.2+Math.random()*.3).toFixed(2)+';--d:'+(3+Math.random()*5).toFixed(1)+'s;--l:-'+(Math.random()*8).toFixed(1)+'s';st.appendChild(d)}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('on')})},{threshold:.2});
+  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%6)*.08+'s';io.observe(el)});
+})();
+</script>
+</body>
+</html>
